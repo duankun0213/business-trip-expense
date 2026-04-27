@@ -12,9 +12,15 @@ WorkBuddy 出差费用报销技能仓库。
 
 ### 当前云端能力
 
-- 审批材料：出差审批 PDF
+- 审批材料：商旅出差审批 PDF、外出审批 PDF
 - 票据材料：火车票、机票、酒店发票、保险发票、地铁票、打车电子发票、打车行程单、出租车小票图片
 - 输入格式：审批单使用 PDF；票据支持 PDF 和常见图片格式
+- 智能处理：
+  - 自动水印检测与清洗
+  - 同日多行程智能分配
+  - 费用归属先走严格区间匹配，再回退宽限期
+  - 打车合并发票在已有行程单明细时自动去重
+  - HOA-002 同时写入打车和地铁明细，超出模板行数时自动插入新行
 - 模板处理：服务端默认加载 HOA-001 与 HOA-002 模板，WorkBuddy 流程默认不需要用户手动上传模板
 - 输出结果：
   - `preview.json`
@@ -42,7 +48,7 @@ WorkBuddy 出差费用报销技能仓库。
   - `.webp`
 - 审批单识别规则：
   - 仅按 PDF 识别审批单
-  - 当审批 PDF 的文件名或直接父文件夹名中包含 `商旅` 或 `出差` 时，视为审批单
+  - 当审批 PDF 的文件名或直接父文件夹名中包含 `商旅`、`出差` 或 `外出` 时，视为审批单
 - 其他支持的文件会按发票、行程单或票据上传
 
 ### 使用方式
@@ -63,7 +69,7 @@ WorkBuddy 出差费用报销技能仓库。
 
 普通同事默认推荐使用 Release 页面里的：
 
-- `business-trip-expense-v1.1.0.zip`
+- `business-trip-expense-v1.2.0.zip`
 
 不建议普通使用者下载：
 
@@ -73,9 +79,9 @@ WorkBuddy 出差费用报销技能仓库。
 
 说明：
 
-- `v1.1.0` 对齐了当前云端服务能力和最新 GitHub 说明
-- `v1.0.0` 仍保留为首个稳定发布包，方便历史回溯
-- 如果你希望安装内容和当前仓库一致，优先使用 `v1.1.0` 或从仓库根目录执行安装脚本
+- `v1.2.0` 对齐了当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
+- `v1.1.0` 和 `v1.0.0` 仍保留为历史发布包，方便回溯
+- 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.0` 或从仓库根目录执行安装脚本
 
 在仓库根目录或解压后的安装包根目录执行：
 
@@ -91,7 +97,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 例如：
 
 ```powershell
-cd "D:\business-trip-expense-v1.1.0"
+cd "D:\business-trip-expense-v1.2.0"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -110,9 +116,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 ### 发布产物
 
-- `business-trip-expense-v1.1.0.zip`
+- `business-trip-expense-v1.2.0.zip`
   - 面向最终使用者的当前推荐安装包
   - 已对齐当前云端服务能力与最新说明
+- `business-trip-expense-v1.1.0.zip`
+  - 上一版安装包
+  - 保留上一轮云端能力同步版本
 - `business-trip-expense-v1.0.0.zip`
   - 历史安装包
   - 保留首个稳定发布版本
@@ -133,9 +142,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 - 团队安装说明：`docs/team-install.md`
 - 同事从零使用说明：`docs/workbuddy-colleague-guide.md`
-- 最新发布说明：`docs/releases/v1.1.0.md`
+- 团队通知文案：`docs/team-announcement.md`
+- 最新发布说明：`docs/releases/v1.2.0.md`
+- 上一版发布说明：`docs/releases/v1.1.0.md`
 - 发布说明：`docs/releases/v1.0.0.md`
-- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.1.0.md`
+- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.2.0.md`
+- 上一版 GitHub Release 正文模板：`docs/releases/github-release-v1.1.0.md`
 - GitHub Release 正文模板：`docs/releases/github-release-v1.0.0.md`
 - 更新日志：`CHANGELOG.md`
 
@@ -147,9 +159,15 @@ This repository provides a WorkBuddy skill for business-trip expense reimburseme
 
 ### Current Cloud Capabilities
 
-- Approval material: travel-approval PDFs
+- Approval material: travel-approval PDFs and outgoing-approval PDFs
 - Expense material: railway tickets, airplane tickets, hotel invoices, insurance invoices, metro tickets, ride invoices, ride itineraries, and taxi receipt images
 - Input formats: approval files stay in PDF; invoice files can be PDF or common image formats
+- Intelligent handling:
+  - automatic watermark detection and cleanup
+  - same-day multi-trip smart assignment
+  - strict date-range matching first, then grace-period fallback
+  - merged taxi-invoice deduplication when itineraries already cover the rides
+  - HOA-002 writes both ride and metro details and auto-inserts rows when the template is exceeded
 - Template handling: the server loads default HOA-001 and HOA-002 templates, so the WorkBuddy flow does not require manual template upload
 - Outputs:
   - `preview.json`
@@ -177,7 +195,7 @@ This repository provides a WorkBuddy skill for business-trip expense reimburseme
   - `.webp`
 - Approval detection rules:
   - Only PDFs are treated as approval candidates
-  - A PDF is treated as an approval file when its filename or immediate parent folder contains `商旅` or `出差`
+  - A PDF is treated as an approval file when its filename or immediate parent folder contains `商旅`, `出差`, or `外出`
 - Every other supported file is uploaded as invoice, itinerary, or receipt material
 
 ### How To Use
@@ -198,7 +216,7 @@ This path is best when you want the latest cloud-aligned behavior immediately.
 
 Most end users should use the Release package:
 
-- `business-trip-expense-v1.1.0.zip`
+- `business-trip-expense-v1.2.0.zip`
 
 Regular users usually do not need:
 
@@ -206,9 +224,9 @@ Regular users usually do not need:
 
 Notes:
 
-- `v1.1.0` matches the current cloud-side behavior and latest GitHub docs
-- `v1.0.0` remains available as the first stable historical package
-- If you want the installed files to match the repository exactly, prefer `v1.1.0` or install from the repository root
+- `v1.2.0` matches the current cloud-side behavior and the latest GitHub docs
+- `v1.1.0` and `v1.0.0` remain available as historical packages
+- If you want the installed files to match the repository exactly, prefer `v1.2.0` or install from the repository root
 
 Run this command from the repository root or the extracted installer root:
 
@@ -224,7 +242,7 @@ Important:
 Example:
 
 ```powershell
-cd "D:\business-trip-expense-v1.1.0"
+cd "D:\business-trip-expense-v1.2.0"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -243,9 +261,12 @@ Additional notes:
 
 ### Release Artifacts
 
-- `business-trip-expense-v1.1.0.zip`
+- `business-trip-expense-v1.2.0.zip`
   - Current recommended end-user installer
   - Aligned with the current cloud service behavior
+- `business-trip-expense-v1.1.0.zip`
+  - Previous installer
+  - Preserves the prior cloud-sync package
 - `business-trip-expense-v1.0.0.zip`
   - Historical installer
   - Preserves the first stable release
@@ -266,9 +287,12 @@ Additional notes:
 
 - Team installation guide: `docs/team-install.md`
 - Colleague quick-start guide: `docs/workbuddy-colleague-guide.md`
-- Latest release notes: `docs/releases/v1.1.0.md`
+- Team announcement templates: `docs/team-announcement.md`
+- Latest release notes: `docs/releases/v1.2.0.md`
+- Previous release notes: `docs/releases/v1.1.0.md`
 - Release notes: `docs/releases/v1.0.0.md`
-- Latest GitHub Release body template: `docs/releases/github-release-v1.1.0.md`
+- Latest GitHub Release body template: `docs/releases/github-release-v1.2.0.md`
+- Previous GitHub Release body template: `docs/releases/github-release-v1.1.0.md`
 - GitHub Release body template: `docs/releases/github-release-v1.0.0.md`
 - Changelog: `CHANGELOG.md`
 

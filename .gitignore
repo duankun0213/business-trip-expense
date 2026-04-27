@@ -11,6 +11,7 @@ expense-output-*/
 *.zip
 .tmp-home/
 release-assets/
+smoke-output/
 
 # Editor
 .DS_Store

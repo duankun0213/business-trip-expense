@@ -10,7 +10,7 @@ This document can be forwarded directly to team members who need to install and 
 
 普通同事默认推荐：
 
-- 下载 Release 页面里的 `business-trip-expense-v1.1.0.zip`
+- 下载 Release 页面里的 `business-trip-expense-v1.2.0.zip`
 
 如果你希望安装内容和当前云端能力完全同步，推荐：
 
@@ -19,8 +19,8 @@ This document can be forwarded directly to team members who need to install and 
 
 补充说明：
 
-- `v1.1.0` 已对齐当前云端服务能力和最新 GitHub 说明
-- `v1.0.0` 保留为首个稳定发布包，方便历史回溯
+- `v1.2.0` 已对齐当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
+- `v1.1.0` 与 `v1.0.0` 保留为历史发布包，方便回溯
 
 ### 安装前准备
 
@@ -37,7 +37,7 @@ This document can be forwarded directly to team members who need to install and 
 
 ### 支持哪些材料
 
-- 审批材料：出差审批 PDF
+- 审批材料：商旅出差审批 PDF、外出审批 PDF
 - 票据材料：火车票、机票、酒店发票、保险发票、地铁票、打车电子发票、打车行程单、出租车小票图片
 - 票据格式支持：
   - `.pdf`
@@ -52,16 +52,23 @@ This document can be forwarded directly to team members who need to install and 
 审批单识别规则：
 
 - 仅按 PDF 识别审批单
-- 当 PDF 文件名或直接父文件夹名包含 `商旅` 或 `出差` 时，视为审批单
+- 当 PDF 文件名或直接父文件夹名包含 `商旅`、`出差` 或 `外出` 时，视为审批单
 - 其他支持文件会作为发票、行程单或票据上传
+
+当前云端还支持：
+
+- 同日多行程智能分配
+- 费用归属先走严格区间匹配，再回退宽限期
+- 合并打车发票在已有行程单时自动去重
+- HOA-002 同时写入打车和地铁明细，超出模板行数时自动插入新行
 
 ### 从零开始安装
 
-1. 下载 `business-trip-expense-v1.1.0.zip`，或克隆仓库最新代码
+1. 下载 `business-trip-expense-v1.2.0.zip`，或克隆仓库最新代码
 2. 解压到任意本地目录，例如：
 
 ```text
-C:\Users\你的用户名\Downloads\business-trip-expense-v1.1.0
+C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.0
 ```
 
 3. 打开 PowerShell，进入解压目录或仓库根目录
@@ -79,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 - 如果压缩包解压在 `D:` 盘，可以这样执行：
 
 ```powershell
-cd "D:\business-trip-expense-v1.1.0"
+cd "D:\business-trip-expense-v1.2.0"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -158,8 +165,8 @@ expense-output-<session_id>
 
 #### 4. 没有识别到审批单
 
-- 确认审批 PDF 文件名中带 `商旅` 或 `出差`
-- 或确认审批单的直接父文件夹名中带 `商旅` 或 `出差`
+- 确认审批 PDF 文件名中带 `商旅`、`出差` 或 `外出`
+- 或确认审批单的直接父文件夹名中带 `商旅`、`出差` 或 `外出`
 - 不要只依赖更上层目录名
 
 #### 5. `-ExecutionPolicy` 无法识别
@@ -178,7 +185,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. 什么时候该用仓库主分支，而不是 `v1.1.0` 包
+#### 6. 什么时候该用仓库主分支，而不是 `v1.2.0` 包
 
 以下情况建议直接从仓库 `main` 分支安装：
 
@@ -196,7 +203,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 For most end users:
 
-- Download `business-trip-expense-v1.1.0.zip` from the Release page
+- Download `business-trip-expense-v1.2.0.zip` from the Release page
 
 If you want the installed files to match the latest cloud behavior exactly:
 
@@ -205,8 +212,8 @@ If you want the installed files to match the latest cloud behavior exactly:
 
 Notes:
 
-- `v1.1.0` is aligned with the current cloud-side behavior and latest docs
-- `v1.0.0` remains available as the first stable historical package
+- `v1.2.0` is aligned with the current cloud-side behavior and the latest docs
+- `v1.1.0` and `v1.0.0` remain available as historical packages
 
 ### Before You Start
 
@@ -223,7 +230,7 @@ Notes:
 
 ### Supported Materials
 
-- Approval material: travel-approval PDFs
+- Approval material: travel-approval PDFs and outgoing-approval PDFs
 - Expense material: railway tickets, airplane tickets, hotel invoices, insurance invoices, metro tickets, ride invoices, ride itineraries, and taxi receipt images
 - Supported expense input formats:
   - `.pdf`
@@ -238,16 +245,23 @@ Notes:
 Approval detection rules:
 
 - Only PDFs are treated as approval candidates
-- A PDF is treated as an approval file when its filename or immediate parent folder contains `商旅` or `出差`
+- A PDF is treated as an approval file when its filename or immediate parent folder contains `商旅`, `出差`, or `外出`
 - Every other supported file is uploaded as invoice, itinerary, or receipt material
+
+Current cloud behavior also includes:
+
+- same-day multi-trip smart assignment
+- strict date-range matching first, then grace fallback
+- merged taxi-invoice deduplication when ride itineraries already exist
+- HOA-002 writes both ride and metro details and auto-inserts rows when needed
 
 ### Fresh Installation Steps
 
-1. Download `business-trip-expense-v1.1.0.zip`, or clone the latest repository
+1. Download `business-trip-expense-v1.2.0.zip`, or clone the latest repository
 2. Extract it to any local folder, for example:
 
 ```text
-C:\Users\YourName\Downloads\business-trip-expense-v1.1.0
+C:\Users\YourName\Downloads\business-trip-expense-v1.2.0
 ```
 
 3. Open PowerShell and enter the extracted folder or repository root
@@ -265,7 +279,7 @@ Important:
 - If the package is extracted on drive `D:`, first change into that folder and then run the command
 
 ```powershell
-cd "D:\business-trip-expense-v1.1.0"
+cd "D:\business-trip-expense-v1.2.0"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -338,8 +352,8 @@ Notes:
 
 #### 4. No approval PDF was detected
 
-- Make sure the approval PDF filename contains `商旅` or `出差`
-- Or make sure the immediate parent folder name contains `商旅` or `出差`
+- Make sure the approval PDF filename contains `商旅`, `出差`, or `外出`
+- Or make sure the immediate parent folder name contains `商旅`, `出差`, or `外出`
 - Do not rely only on higher-level parent folders
 
 #### 5. `-ExecutionPolicy` was not recognized
@@ -358,7 +372,7 @@ Wrong command:
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. When should you install from `main` instead of the `v1.1.0` package
+#### 6. When should you install from `main` instead of the `v1.2.0` package
 
 Use the repository `main` branch if:
 

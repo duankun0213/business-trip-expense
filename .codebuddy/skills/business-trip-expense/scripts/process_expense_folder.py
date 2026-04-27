@@ -20,6 +20,7 @@ DOWNLOAD_BASE_URL = "http://47.111.23.9/expense/download"
 TRAVEL_KEYWORDS = (
     "\u5546\u65c5",
     "\u51fa\u5dee",
+    "\u5916\u51fa",
 )
 COMPATIBILITY_KEYWORDS = (
     "\u935f\u55d8\u68be",
@@ -45,7 +46,7 @@ SUPPORTED_EXTENSIONS = {
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Upload approval PDFs and invoice PDF/image files to the reimbursement API.",
+        description="Upload trip or outgoing-approval PDFs and invoice PDF/image files to the reimbursement API.",
     )
     parser.add_argument(
         "folder",
@@ -202,12 +203,12 @@ def main() -> int:
     travel, invoices = classify_files(files, folder)
     if not travel:
         print(
-            "No travel approval PDF found. Expected the filename or immediate parent folder to contain business-trip keywords.",
+            "No approval PDF found. Expected the filename or immediate parent folder to contain 商旅, 出差, or 外出.",
             file=sys.stderr,
         )
         return 1
 
-    print_file_group("Travel approval PDFs:", travel)
+    print_file_group("Approval PDFs:", travel)
     print_file_group("Invoice/itinerary files:", invoices)
 
     try:
