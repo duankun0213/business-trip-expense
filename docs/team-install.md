@@ -10,7 +10,7 @@ This document can be forwarded directly to team members who need to install and 
 
 普通同事默认推荐：
 
-- 下载 Release 页面里的 `business-trip-expense-v1.2.0.zip`
+- 下载 Release 页面里的 `business-trip-expense-v1.2.1.zip`
 
 如果你希望安装内容和当前云端能力完全同步，推荐：
 
@@ -19,6 +19,7 @@ This document can be forwarded directly to team members who need to install and 
 
 补充说明：
 
+- `v1.2.1` 修正了 WorkBuddy 全局安装目录，安装后会写入 `~/.workbuddy`
 - `v1.2.0` 已对齐当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
 - `v1.1.0` 与 `v1.0.0` 保留为历史发布包，方便回溯
 
@@ -64,11 +65,11 @@ This document can be forwarded directly to team members who need to install and 
 
 ### 从零开始安装
 
-1. 下载 `business-trip-expense-v1.2.0.zip`，或克隆仓库最新代码
+1. 下载 `business-trip-expense-v1.2.1.zip`，或克隆仓库最新代码
 2. 解压到任意本地目录，例如：
 
 ```text
-C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.0
+C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.1
 ```
 
 3. 打开 PowerShell，进入解压目录或仓库根目录
@@ -82,11 +83,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 重要说明：
 
-- 这条命令必须在当前目录能看到 `.codebuddy` 和 `scripts` 时执行
+- 这条命令必须在当前目录能看到 `.workbuddy` 和 `scripts` 时执行
 - 如果压缩包解压在 `D:` 盘，可以这样执行：
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.0"
+cd "D:\business-trip-expense-v1.2.1"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -148,8 +149,8 @@ expense-output-<session_id>
 - 重启 WorkBuddy
 - 或执行 `/skills` 触发刷新
 - 确认以下文件存在：
-  - `~/.codebuddy/commands/出差报销.md`
-  - `~/.codebuddy/skills/business-trip-expense/`
+  - `~/.workbuddy/commands/出差报销.md`
+  - `~/.workbuddy/skills/business-trip-expense/`
 
 #### 2. 执行时报 `python` 找不到
 
@@ -185,7 +186,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. 什么时候该用仓库主分支，而不是 `v1.2.0` 包
+#### 6. 什么时候该用仓库主分支，而不是 `v1.2.1` 包
 
 以下情况建议直接从仓库 `main` 分支安装：
 
@@ -203,7 +204,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 For most end users:
 
-- Download `business-trip-expense-v1.2.0.zip` from the Release page
+- Download `business-trip-expense-v1.2.1.zip` from the Release page
 
 If you want the installed files to match the latest cloud behavior exactly:
 
@@ -212,6 +213,7 @@ If you want the installed files to match the latest cloud behavior exactly:
 
 Notes:
 
+- `v1.2.1` fixes the WorkBuddy global install location and writes into `~/.workbuddy`
 - `v1.2.0` is aligned with the current cloud-side behavior and the latest docs
 - `v1.1.0` and `v1.0.0` remain available as historical packages
 
@@ -257,11 +259,11 @@ Current cloud behavior also includes:
 
 ### Fresh Installation Steps
 
-1. Download `business-trip-expense-v1.2.0.zip`, or clone the latest repository
+1. Download `business-trip-expense-v1.2.1.zip`, or clone the latest repository
 2. Extract it to any local folder, for example:
 
 ```text
-C:\Users\YourName\Downloads\business-trip-expense-v1.2.0
+C:\Users\YourName\Downloads\business-trip-expense-v1.2.1
 ```
 
 3. Open PowerShell and enter the extracted folder or repository root
@@ -275,11 +277,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 Important:
 
-- Run the command where both `.codebuddy` and `scripts` are present
+- Run the command where both `.workbuddy` and `scripts` are present
 - If the package is extracted on drive `D:`, first change into that folder and then run the command
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.0"
+cd "D:\business-trip-expense-v1.2.1"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -335,8 +337,8 @@ Notes:
 - Restart WorkBuddy
 - Or run `/skills` to refresh
 - Confirm these files exist:
-  - `~/.codebuddy/commands/出差报销.md`
-  - `~/.codebuddy/skills/business-trip-expense/`
+  - `~/.workbuddy/commands/出差报销.md`
+  - `~/.workbuddy/skills/business-trip-expense/`
 
 #### 2. `python` is not found
 
@@ -372,7 +374,7 @@ Wrong command:
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. When should you install from `main` instead of the `v1.2.0` package
+#### 6. When should you install from `main` instead of the `v1.2.1` package
 
 Use the repository `main` branch if:
 

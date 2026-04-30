@@ -4,6 +4,18 @@
 
 ## Unreleased
 
+## v1.2.1 - 2026-04-30
+
+### Fixed
+
+- 将 WorkBuddy 项目级目录从 `.codebuddy` 调整为 `.workbuddy`
+- 修正 `scripts/install-user.ps1` 的全局安装目标目录，安装后复制到 `~/.workbuddy/skills/business-trip-expense/` 和 `~/.workbuddy/commands/出差报销.md`
+
+### Documentation
+
+- 更新 README、团队安装说明、同事使用说明和团队通知文案中的 WorkBuddy 目录与安装路径
+- 新增 `v1.2.1` 发布说明与 GitHub Release 正文模板
+
 ## v1.2.0 - 2026-04-28
 
 ### Changed

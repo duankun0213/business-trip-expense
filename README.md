@@ -69,7 +69,7 @@ WorkBuddy 出差费用报销技能仓库。
 
 普通同事默认推荐使用 Release 页面里的：
 
-- `business-trip-expense-v1.2.0.zip`
+- `business-trip-expense-v1.2.1.zip`
 
 不建议普通使用者下载：
 
@@ -79,9 +79,10 @@ WorkBuddy 出差费用报销技能仓库。
 
 说明：
 
+- `v1.2.1` 修正了 WorkBuddy 全局安装目录，安装后会写入 `~/.workbuddy`
 - `v1.2.0` 对齐了当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
 - `v1.1.0` 和 `v1.0.0` 仍保留为历史发布包，方便回溯
-- 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.0` 或从仓库根目录执行安装脚本
+- 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.1` 或从仓库根目录执行安装脚本
 
 在仓库根目录或解压后的安装包根目录执行：
 
@@ -91,20 +92,20 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 注意：
 
-- 这条命令要在当前目录能看到 `.codebuddy` 和 `scripts` 的位置执行
+- 这条命令要在当前目录能看到 `.workbuddy` 和 `scripts` 的位置执行
 - 如果解压在 `D:` 盘，也一样先进入解压目录再执行
 
 例如：
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.0"
+cd "D:\business-trip-expense-v1.2.1"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
 安装后会把以下内容复制到用户目录：
 
-- `~/.codebuddy/skills/business-trip-expense/`
-- `~/.codebuddy/commands/出差报销.md`
+- `~/.workbuddy/skills/business-trip-expense/`
+- `~/.workbuddy/commands/出差报销.md`
 
 然后重启 WorkBuddy，或执行 `/skills` 刷新。
 
@@ -116,11 +117,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 ### 发布产物
 
-- `business-trip-expense-v1.2.0.zip`
+- `business-trip-expense-v1.2.1.zip`
   - 面向最终使用者的当前推荐安装包
-  - 已对齐当前云端服务能力与最新说明
-- `business-trip-expense-v1.1.0.zip`
+  - 已修正 WorkBuddy 全局安装目录并对齐当前云端服务能力与最新说明
+- `business-trip-expense-v1.2.0.zip`
   - 上一版安装包
+  - 保留目录修正前的历史发布版本
+- `business-trip-expense-v1.1.0.zip`
+  - 更早一版安装包
   - 保留上一轮云端能力同步版本
 - `business-trip-expense-v1.0.0.zip`
   - 历史安装包
@@ -134,7 +138,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 ### 环境要求
 
-- WorkBuddy 支持项目级 `.codebuddy/commands` 与 `.codebuddy/skills`
+- WorkBuddy 支持项目级 `.workbuddy/commands` 与 `.workbuddy/skills`
 - 本机可用 `python`
 - 本机可以访问 `http://47.111.23.9`
 
@@ -143,11 +147,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 - 团队安装说明：`docs/team-install.md`
 - 同事从零使用说明：`docs/workbuddy-colleague-guide.md`
 - 团队通知文案：`docs/team-announcement.md`
-- 最新发布说明：`docs/releases/v1.2.0.md`
-- 上一版发布说明：`docs/releases/v1.1.0.md`
+- 最新发布说明：`docs/releases/v1.2.1.md`
+- 上一版发布说明：`docs/releases/v1.2.0.md`
 - 发布说明：`docs/releases/v1.0.0.md`
-- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.2.0.md`
-- 上一版 GitHub Release 正文模板：`docs/releases/github-release-v1.1.0.md`
+- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.2.1.md`
+- 上一版 GitHub Release 正文模板：`docs/releases/github-release-v1.2.0.md`
 - GitHub Release 正文模板：`docs/releases/github-release-v1.0.0.md`
 - 更新日志：`CHANGELOG.md`
 
@@ -216,7 +220,7 @@ This path is best when you want the latest cloud-aligned behavior immediately.
 
 Most end users should use the Release package:
 
-- `business-trip-expense-v1.2.0.zip`
+- `business-trip-expense-v1.2.1.zip`
 
 Regular users usually do not need:
 
@@ -224,9 +228,10 @@ Regular users usually do not need:
 
 Notes:
 
+- `v1.2.1` fixes the WorkBuddy global install location and writes into `~/.workbuddy`
 - `v1.2.0` matches the current cloud-side behavior and the latest GitHub docs
 - `v1.1.0` and `v1.0.0` remain available as historical packages
-- If you want the installed files to match the repository exactly, prefer `v1.2.0` or install from the repository root
+- If you want the installed files to match the repository exactly, prefer `v1.2.1` or install from the repository root
 
 Run this command from the repository root or the extracted installer root:
 
@@ -236,20 +241,20 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 Important:
 
-- Run the command where both `.codebuddy` and `scripts` are present
+- Run the command where both `.workbuddy` and `scripts` are present
 - If the package is extracted on drive `D:`, first change into that folder and then run the command
 
 Example:
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.0"
+cd "D:\business-trip-expense-v1.2.1"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
 The script copies these files into the user profile:
 
-- `~/.codebuddy/skills/business-trip-expense/`
-- `~/.codebuddy/commands/出差报销.md`
+- `~/.workbuddy/skills/business-trip-expense/`
+- `~/.workbuddy/commands/出差报销.md`
 
 Then restart WorkBuddy or run `/skills` to refresh commands and skills.
 
@@ -261,11 +266,14 @@ Additional notes:
 
 ### Release Artifacts
 
-- `business-trip-expense-v1.2.0.zip`
+- `business-trip-expense-v1.2.1.zip`
   - Current recommended end-user installer
-  - Aligned with the current cloud service behavior
-- `business-trip-expense-v1.1.0.zip`
+  - Fixes the WorkBuddy global install location and stays aligned with the current cloud service behavior
+- `business-trip-expense-v1.2.0.zip`
   - Previous installer
+  - Preserves the pre-fix package layout
+- `business-trip-expense-v1.1.0.zip`
+  - Earlier installer
   - Preserves the prior cloud-sync package
 - `business-trip-expense-v1.0.0.zip`
   - Historical installer
@@ -279,7 +287,7 @@ Additional notes:
 
 ### Requirements
 
-- WorkBuddy must support project-level `.codebuddy/commands` and `.codebuddy/skills`
+- WorkBuddy must support project-level `.workbuddy/commands` and `.workbuddy/skills`
 - `python` must be available on the machine
 - The machine must be able to reach `http://47.111.23.9`
 
@@ -288,11 +296,11 @@ Additional notes:
 - Team installation guide: `docs/team-install.md`
 - Colleague quick-start guide: `docs/workbuddy-colleague-guide.md`
 - Team announcement templates: `docs/team-announcement.md`
-- Latest release notes: `docs/releases/v1.2.0.md`
-- Previous release notes: `docs/releases/v1.1.0.md`
+- Latest release notes: `docs/releases/v1.2.1.md`
+- Previous release notes: `docs/releases/v1.2.0.md`
 - Release notes: `docs/releases/v1.0.0.md`
-- Latest GitHub Release body template: `docs/releases/github-release-v1.2.0.md`
-- Previous GitHub Release body template: `docs/releases/github-release-v1.1.0.md`
+- Latest GitHub Release body template: `docs/releases/github-release-v1.2.1.md`
+- Previous GitHub Release body template: `docs/releases/github-release-v1.2.0.md`
 - GitHub Release body template: `docs/releases/github-release-v1.0.0.md`
 - Changelog: `CHANGELOG.md`
 

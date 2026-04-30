@@ -6,12 +6,12 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$sourceSkill = Join-Path $repoRoot ".codebuddy\skills\business-trip-expense"
-$sourceCommands = Join-Path $repoRoot ".codebuddy\commands"
+$sourceSkill = Join-Path $repoRoot ".workbuddy\skills\business-trip-expense"
+$sourceCommands = Join-Path $repoRoot ".workbuddy\commands"
 
-$targetCodeBuddy = Join-Path $TargetHome ".codebuddy"
-$targetSkill = Join-Path $targetCodeBuddy "skills\business-trip-expense"
-$targetCommands = Join-Path $targetCodeBuddy "commands"
+$targetWorkBuddy = Join-Path $TargetHome ".workbuddy"
+$targetSkill = Join-Path $targetWorkBuddy "skills\business-trip-expense"
+$targetCommands = Join-Path $targetWorkBuddy "commands"
 
 New-Item -ItemType Directory -Force -Path $targetSkill | Out-Null
 New-Item -ItemType Directory -Force -Path $targetCommands | Out-Null
