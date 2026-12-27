@@ -69,19 +69,13 @@ WorkBuddy 出差费用报销技能仓库。
 
 #### 方式 2：安装到用户目录，全局使用
 
-普通同事默认推荐使用 Release 页面里的：
+个人安装和团队统一分发均使用 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
-- `business-trip-expense-v1.2.2.zip`
-
-不建议普通使用者下载：
-
-- `workbuddy-business-trip-expense-marketplace.zip`
-
-因为它更适合管理员、统一分发人员或高级用户。
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 说明：
 
-- `v1.2.0` 对齐了当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
+- `v1.2.0` 是历史版本，不用于当前安装
 - `v1.1.0` 和 `v1.0.0` 仍保留为历史发布包，方便回溯
 - 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.2` 或从仓库根目录执行安装脚本
 
@@ -130,9 +124,6 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 - `business-trip-expense-v1.0.0.zip`
   - 历史安装包
   - 保留首个稳定发布版本
-- `workbuddy-business-trip-expense-marketplace.zip`
-  - 面向管理员或高级用户的团队分发包
-  - 保留 marketplace 或 plugin 结构
 - 当前仓库 `main` 分支
   - 跟随最新云端能力更新 skill 脚本和文档
   - 更适合维护者、测试者或需要先用到最新能力的团队成员
@@ -219,17 +210,13 @@ This path is best when you want the latest cloud-aligned behavior immediately.
 
 #### Option 2: Install it globally for the current user
 
-Most end users should use the Release package:
+Use [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip) for individual installation and team distribution.
 
-- `business-trip-expense-v1.2.2.zip`
-
-Regular users usually do not need:
-
-- `workbuddy-business-trip-expense-marketplace.zip`
+There is no separate Marketplace installer for v1.2.2. For team distribution, use the same installer. Do not use the Marketplace ZIP from v1.2.1.
 
 Notes:
 
-- `v1.2.0` matches the current cloud-side behavior and the latest GitHub docs
+- `v1.2.0` is a historical version, not a current installation option
 - `v1.1.0` and `v1.0.0` remain available as historical packages
 - If you want the installed files to match the repository exactly, prefer `v1.2.2` or install from the repository root
 
@@ -278,9 +265,6 @@ Additional notes:
 - `business-trip-expense-v1.0.0.zip`
   - Historical installer
   - Preserves the first stable release
-- `workbuddy-business-trip-expense-marketplace.zip`
-  - Team-distribution package for admins or advanced users
-  - Preserves marketplace or plugin-oriented structure
 - Current `main` branch
   - Tracks the latest cloud-side behavior in the skill script and docs
   - Better for maintainers, testers, or teams that need the latest capability set before the next packaged release

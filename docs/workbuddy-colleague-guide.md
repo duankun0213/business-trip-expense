@@ -8,9 +8,7 @@
 
 ### 1. 普通同事
 
-默认下载：
-
-`business-trip-expense-v1.2.2.zip`
+默认下载 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
 它是当前推荐的正式安装包，已经对齐这次新版软件能力和最新发布说明。
 
@@ -20,11 +18,9 @@
 
 ### 3. 管理员或高级用户
 
-下载：
+团队统一分发请使用 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
-`workbuddy-business-trip-expense-marketplace.zip`
-
-它更适合团队统一分发、marketplace 管理或二次封装，不是给普通同事直接安装的首选。
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 ## 二、使用前准备
 
@@ -101,9 +97,7 @@ C:\Users\你的用户名\Desktop\报销材料\test01
 
 ## 六、下载安装包
 
-打开 GitHub Release 页面，下载：
-
-`business-trip-expense-v1.2.2.zip`
+直接下载 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
 下载后，把它解压到一个你容易找到的位置，例如：
 
@@ -271,13 +265,9 @@ expense-output-<session_id>
 
 ### 5. 下载哪个包最合适
 
-普通同事：
+个人安装和团队统一分发均使用 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
-- 下载 `business-trip-expense-v1.2.2.zip`
-
-管理员或高级用户：
-
-- 下载 `workbuddy-business-trip-expense-marketplace.zip`
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 ### 6. 提示 `-ExecutionPolicy` 无法识别
 
@@ -307,7 +297,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 你可以直接把下面这段话发给同事：
 
 ```text
-请到 GitHub Release 页面下载 business-trip-expense-v1.2.2.zip，解压后在 PowerShell 里执行：
+请下载 business-trip-expense-v1.2.2.zip：
+https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip
+解压后在 PowerShell 里执行：
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 然后重启 WorkBuddy。之后在 WorkBuddy 里输入：
 /出差报销 "你的报销文件夹路径"

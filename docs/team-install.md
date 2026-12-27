@@ -10,9 +10,7 @@ This document can be forwarded directly to team members who need to install and 
 
 ### 先选哪种安装方式
 
-普通同事默认推荐：
-
-- 下载 Release 页面里的 `business-trip-expense-v1.2.2.zip`
+个人安装和团队统一分发均使用 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
 
 如果你希望安装内容和当前云端能力完全同步，推荐：
 
@@ -21,7 +19,7 @@ This document can be forwarded directly to team members who need to install and 
 
 补充说明：
 
-- `v1.2.0` 已对齐当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
+- `v1.2.0` 是历史版本，不用于当前安装
 - `v1.1.0` 与 `v1.0.0` 保留为历史发布包，方便回溯
 
 ### 安装前准备
@@ -197,15 +195,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 ### 管理员或高级用户
 
-如果你负责统一分发，也可以使用 `workbuddy-business-trip-expense-marketplace.zip`。它更适合团队级共享、marketplace 形式分发或后续插件化管理。
+团队统一分发请使用 [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip)。
+
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 ## English
 
 ### Which Installation Path Should You Choose
 
-For most end users:
+Use [business-trip-expense-v1.2.2.zip](https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip) for individual installation and team distribution.
 
-- Download `business-trip-expense-v1.2.2.zip` from the Release page
+There is no separate Marketplace installer for v1.2.2. For team distribution, use the same installer. Do not use the Marketplace ZIP from v1.2.1.
 
 If you want the installed files to match the latest cloud behavior exactly:
 
@@ -214,7 +214,7 @@ If you want the installed files to match the latest cloud behavior exactly:
 
 Notes:
 
-- `v1.2.0` is aligned with the current cloud-side behavior and the latest docs
+- `v1.2.0` is a historical version, not a current installation option
 - `v1.1.0` and `v1.0.0` remain available as historical packages
 
 ### Before You Start

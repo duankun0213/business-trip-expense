@@ -7,8 +7,8 @@
 ## 1. 超短版
 
 ```text
-出差报销 WorkBuddy 技能已经发布，普通同事请直接下载 v1.2.2 安装包：
-https://github.com/duankun0213/business-trip-expense/releases/tag/v1.2.2
+出差报销 WorkBuddy 技能已经发布，请直接下载 v1.2.2 安装包：
+https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip
 
 下载 business-trip-expense-v1.2.2.zip，解压后执行：
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
@@ -22,11 +22,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```text
 各位同事，出差报销 WorkBuddy 技能已经更新到推荐版本 v1.2.2。
 
-下载地址：
-https://github.com/duankun0213/business-trip-expense/releases/tag/v1.2.2
-
-普通同事请下载：
-business-trip-expense-v1.2.2.zip
+安装包下载地址：
+https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip
 
 安装步骤：
 1. 解压安装包
@@ -50,11 +47,10 @@ https://github.com/duankun0213/business-trip-expense/blob/main/docs/workbuddy-co
 Release 页面：
 https://github.com/duankun0213/business-trip-expense/releases/tag/v1.2.2
 
-普通同事请下载：
-business-trip-expense-v1.2.2.zip
+个人安装和团队统一分发使用同一个安装包：
+https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip
 
-管理员或高级用户如需做统一分发，可使用：
-workbuddy-business-trip-expense-marketplace.zip
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 安装方式：
 1. 下载并解压 business-trip-expense-v1.2.2.zip
@@ -86,11 +82,10 @@ https://github.com/duankun0213/business-trip-expense
 Release 地址：
 https://github.com/duankun0213/business-trip-expense/releases/tag/v1.2.2
 
-普通同事下载：
-business-trip-expense-v1.2.2.zip
+团队统一分发请使用这个安装包：
+https://github.com/duankun0213/business-trip-expense/releases/download/v1.2.2/business-trip-expense-v1.2.2.zip
 
-管理员或统一分发场景下载：
-workbuddy-business-trip-expense-marketplace.zip
+v1.2.2 未单独发布 Marketplace 管理员包；团队统一分发请使用同一个安装包，不要使用 v1.2.1 的旧 Marketplace 包。
 
 团队安装说明：
 https://github.com/duankun0213/business-trip-expense/blob/main/docs/team-install.md
