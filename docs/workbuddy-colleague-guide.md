@@ -1,5 +1,7 @@
 # WorkBuddy 同事使用说明
 
+> 安全升级：请使用 v1.2.2 或更新版本。v1.2.1 及更早版本使用未加密的 HTTP，不要再上传真实票据。
+
 这份说明面向“最终使用者”，也就是只想在 WorkBuddy 里完成出差报销处理的同事。
 
 ## 一、先下载哪个包
@@ -8,7 +10,7 @@
 
 默认下载：
 
-`business-trip-expense-v1.2.1.zip`
+`business-trip-expense-v1.2.2.zip`
 
 它是当前推荐的正式安装包，已经对齐这次新版软件能力和最新发布说明。
 
@@ -29,7 +31,7 @@
 开始前请先确认：
 
 - 电脑已安装 WorkBuddy
-- 电脑可以访问 `http://47.111.23.9`
+- 电脑可以访问 有效的报销 HTTPS 地址
 - 真正处理报销时，电脑里有可用的 `python`
 
 补充说明：
@@ -101,12 +103,12 @@ C:\Users\你的用户名\Desktop\报销材料\test01
 
 打开 GitHub Release 页面，下载：
 
-`business-trip-expense-v1.2.1.zip`
+`business-trip-expense-v1.2.2.zip`
 
 下载后，把它解压到一个你容易找到的位置，例如：
 
 ```text
-C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.1
+C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.2
 ```
 
 ## 七、安装到 WorkBuddy
@@ -116,7 +118,7 @@ C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.1
 进入刚才解压后的目录，例如：
 
 ```powershell
-cd "C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.1"
+cd "C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.2"
 ```
 
 ### 第二步：执行安装脚本
@@ -135,10 +137,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 注意：
 
 - 这条命令必须在当前目录能看到 `.workbuddy` 和 `scripts` 时执行
-- 如果你解压在 `D:` 盘，例如 `D:\business-trip-expense-v1.2.1`，可以这样执行：
+- 如果你解压在 `D:` 盘，例如 `D:\business-trip-expense-v1.2.2`，可以这样执行：
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.1"
+cd "D:\business-trip-expense-v1.2.2"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -212,7 +214,7 @@ expense-output-<session_id>
 
 给同事的最简单流程就是：
 
-1. 从 GitHub Release 下载 `business-trip-expense-v1.2.1.zip`
+1. 从 GitHub Release 下载 `business-trip-expense-v1.2.2.zip`
 2. 解压
 3. 运行安装脚本
 4. 重启 WorkBuddy
@@ -256,7 +258,7 @@ expense-output-<session_id>
 可能原因：
 
 - 本机网络异常
-- 无法访问 `http://47.111.23.9`
+- 无法访问 有效的报销 HTTPS 地址
 - 公司网络策略拦截了请求
 
 ### 4. 没识别到审批单
@@ -271,7 +273,7 @@ expense-output-<session_id>
 
 普通同事：
 
-- 下载 `business-trip-expense-v1.2.1.zip`
+- 下载 `business-trip-expense-v1.2.2.zip`
 
 管理员或高级用户：
 
@@ -305,7 +307,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 你可以直接把下面这段话发给同事：
 
 ```text
-请到 GitHub Release 页面下载 business-trip-expense-v1.2.1.zip，解压后在 PowerShell 里执行：
+请到 GitHub Release 页面下载 business-trip-expense-v1.2.2.zip，解压后在 PowerShell 里执行：
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 然后重启 WorkBuddy。之后在 WorkBuddy 里输入：
 /出差报销 "你的报销文件夹路径"

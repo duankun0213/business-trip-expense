@@ -2,10 +2,10 @@
 
 ## Endpoints
 
-- Process request: `POST http://47.111.23.9/expense/process`
-- Download HOA-001: `GET http://47.111.23.9/expense/download/{session_id}/hoa001`
-- Download HOA-002: `GET http://47.111.23.9/expense/download/{session_id}/hoa002`
-- Download all outputs: `GET http://47.111.23.9/expense/download/{session_id}/all`
+- Process request: `POST https://<报销服务器>/expense/process`
+- Download HOA-001: `GET https://<报销服务器>/expense/download/{session_id}/hoa001`
+- Download HOA-002: `GET https://<报销服务器>/expense/download/{session_id}/hoa002`
+- Download all outputs: `GET https://<报销服务器>/expense/download/{session_id}/all`
 
 ## Upload Contract
 

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Process a folder of business-trip reimbursement files through a remote API.
 """
@@ -12,11 +12,33 @@ import sys
 import uuid
 from pathlib import Path
 from typing import Iterable, List, Sequence, Tuple
-from urllib import error, request
+from urllib import error, parse, request
+import os
+import ssl
 
 
-PROCESS_URL = "http://47.111.23.9/expense/process"
-DOWNLOAD_BASE_URL = "http://47.111.23.9/expense/download"
+DEFAULT_BASE = 'https://47.111.23.9/expense'
+def expense_base_url():
+    url = os.environ.get("EXPENSE_API_BASE_URL", DEFAULT_BASE).strip().rstrip("/")
+    if any(ch.isspace() or ord(ch) < 32 for ch in url):
+        raise ValueError("Invalid whitespace in reimbursement endpoint.")
+    parts = parse.urlsplit(url)
+    if (parts.scheme != "https" or not parts.hostname or parts.username is not None
+            or parts.password is not None or parts.path != "/expense"
+            or parts.query or parts.fragment):
+        raise ValueError("Use a verified HTTPS endpoint ending in /expense.")
+    return url
+
+class NoRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise error.HTTPError(req.full_url, code, "Redirect refused", headers, fp)
+
+def open_https(req, timeout):
+    url = req.full_url if isinstance(req, request.Request) else req
+    if parse.urlsplit(url).scheme != "https":
+        raise ValueError("HTTP is disabled.")
+    opener = request.build_opener(NoRedirect(), request.HTTPSHandler(context=ssl.create_default_context()))
+    return opener.open(req, timeout=timeout)
 TRAVEL_KEYWORDS = (
     "\u5546\u65c5",
     "\u51fa\u5dee",
@@ -136,12 +158,12 @@ def encode_multipart(files: Sequence[Tuple[str, Path]]) -> Tuple[bytes, str]:
 def post_files(files: Sequence[Tuple[str, Path]], timeout: int) -> dict:
     body, boundary = encode_multipart(files)
     req = request.Request(
-        PROCESS_URL,
+        f"{expense_base_url()}/process",
         data=body,
         method="POST",
         headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
     )
-    with request.urlopen(req, timeout=timeout) as response:
+    with open_https(req, timeout) as response:
         payload = response.read().decode("utf-8")
     return json.loads(payload)
 
@@ -152,8 +174,8 @@ def summarize_preview(payload: dict) -> str:
 
 
 def download_file(session_id: str, kind: str, output_path: Path, timeout: int) -> None:
-    url = f"{DOWNLOAD_BASE_URL}/{session_id}/{kind}"
-    with request.urlopen(url, timeout=timeout) as response:
+    url = f"{expense_base_url()}/download/{parse.quote(str(session_id), safe='')}/{kind}"
+    with open_https(url, timeout) as response:
         output_path.write_bytes(response.read())
 
 
@@ -187,6 +209,11 @@ def build_downloads(output_dir: Path, include_zip: bool) -> dict[str, Path]:
 def main() -> int:
     configure_stdio()
     args = parse_args()
+    try:
+        expense_base_url()
+    except ValueError as exc:
+        print(f"Invalid reimbursement endpoint: {exc}", file=sys.stderr)
+        return 1
     folder = Path(args.folder).expanduser().resolve()
     if not folder.exists() or not folder.is_dir():
         print(f"Folder not found or not a directory: {folder}", file=sys.stderr)

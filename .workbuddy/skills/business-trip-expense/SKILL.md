@@ -1,6 +1,6 @@
 ---
 name: business-trip-expense
-description: 处理出差费用报销文件夹。接收一个本地文件夹路径，递归收集商旅出差或外出审批 PDF，以及发票/行程单 PDF 或图片；按文件名或直接父文件夹名中的“商旅”“出差”“外出”识别审批单，其余作为发票上传到 http://47.111.23.9/expense/process，读取 session_id，并下载 HOA-001 和 HOA-002 Excel 结果。Use when the user asks to process a reimbursement folder, trip or outgoing approval PDFs, invoice PDFs, ride itineraries, metro tickets, or taxi receipt images.
+description: 处理出差费用报销文件夹。接收一个本地文件夹路径，递归收集商旅出差或外出审批 PDF，以及发票/行程单 PDF 或图片；按文件名或直接父文件夹名中的“商旅”“出差”“外出”识别审批单，其余作为发票上传到 https://<报销服务器>/expense/process，读取 session_id，并下载 HOA-001 和 HOA-002 Excel 结果。Use when the user asks to process a reimbursement folder, trip or outgoing approval PDFs, invoice PDFs, ride itineraries, metro tickets, or taxi receipt images.
 allowed-tools: Read, Bash
 ---
 
@@ -49,3 +49,5 @@ python "{baseDirectory}\scripts\process_expense_folder.py" "<folder-path>"
 
 - `scripts/process_expense_folder.py`：完成分类、上传、下载。
 - `references/api.md`：记录 API 端点和字段规则。
+
+客户端只使用验证证书的 HTTPS；证书错误、HTTP 和重定向都会中止。可通过 EXPENSE_API_BASE_URL 设置已确认的报销服务 HTTPS 地址（含 /expense）。

@@ -1,5 +1,7 @@
 # Team Installation Guide / 团队安装说明
 
+> 安全升级：请使用 v1.2.2 或更新版本。v1.2.1 及更早版本使用未加密的 HTTP，不要再上传真实票据。
+
 This document can be forwarded directly to team members who need to install and use the WorkBuddy reimbursement skill from scratch.
 
 这份说明适合直接转发给团队成员，用于从零开始在 WorkBuddy 中安装和使用“出差报销”能力。
@@ -10,7 +12,7 @@ This document can be forwarded directly to team members who need to install and 
 
 普通同事默认推荐：
 
-- 下载 Release 页面里的 `business-trip-expense-v1.2.1.zip`
+- 下载 Release 页面里的 `business-trip-expense-v1.2.2.zip`
 
 如果你希望安装内容和当前云端能力完全同步，推荐：
 
@@ -19,7 +21,6 @@ This document can be forwarded directly to team members who need to install and 
 
 补充说明：
 
-- `v1.2.1` 修正了 WorkBuddy 全局安装目录，安装后会写入 `~/.workbuddy`
 - `v1.2.0` 已对齐当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
 - `v1.1.0` 与 `v1.0.0` 保留为历史发布包，方便回溯
 
@@ -28,7 +29,7 @@ This document can be forwarded directly to team members who need to install and 
 请先确认：
 
 - 已安装 WorkBuddy
-- 本机可以访问 `http://47.111.23.9`
+- 本机可以访问 有效的报销 HTTPS 地址
 - 处理报销时，本机有可用的 `python`
 
 说明：
@@ -65,11 +66,11 @@ This document can be forwarded directly to team members who need to install and 
 
 ### 从零开始安装
 
-1. 下载 `business-trip-expense-v1.2.1.zip`，或克隆仓库最新代码
+1. 下载 `business-trip-expense-v1.2.2.zip`，或克隆仓库最新代码
 2. 解压到任意本地目录，例如：
 
 ```text
-C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.1
+C:\Users\你的用户名\Downloads\business-trip-expense-v1.2.2
 ```
 
 3. 打开 PowerShell，进入解压目录或仓库根目录
@@ -87,7 +88,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 - 如果压缩包解压在 `D:` 盘，可以这样执行：
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.1"
+cd "D:\business-trip-expense-v1.2.2"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -161,7 +162,7 @@ expense-output-<session_id>
 #### 3. API 连接失败
 
 - 检查本机网络
-- 检查是否能访问 `http://47.111.23.9`
+- 检查是否能访问 有效的报销 HTTPS 地址
 - 检查公司网络策略是否限制访问
 
 #### 4. 没有识别到审批单
@@ -186,7 +187,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. 什么时候该用仓库主分支，而不是 `v1.2.1` 包
+#### 6. 什么时候该用仓库主分支，而不是 `v1.2.2` 包
 
 以下情况建议直接从仓库 `main` 分支安装：
 
@@ -204,7 +205,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 For most end users:
 
-- Download `business-trip-expense-v1.2.1.zip` from the Release page
+- Download `business-trip-expense-v1.2.2.zip` from the Release page
 
 If you want the installed files to match the latest cloud behavior exactly:
 
@@ -213,7 +214,6 @@ If you want the installed files to match the latest cloud behavior exactly:
 
 Notes:
 
-- `v1.2.1` fixes the WorkBuddy global install location and writes into `~/.workbuddy`
 - `v1.2.0` is aligned with the current cloud-side behavior and the latest docs
 - `v1.1.0` and `v1.0.0` remain available as historical packages
 
@@ -222,7 +222,7 @@ Notes:
 Please make sure:
 
 - WorkBuddy is installed
-- The machine can access `http://47.111.23.9`
+- The machine can access 有效的报销 HTTPS 地址
 - `python` is available when you actually run `/出差报销`
 
 Notes:
@@ -259,11 +259,11 @@ Current cloud behavior also includes:
 
 ### Fresh Installation Steps
 
-1. Download `business-trip-expense-v1.2.1.zip`, or clone the latest repository
+1. Download `business-trip-expense-v1.2.2.zip`, or clone the latest repository
 2. Extract it to any local folder, for example:
 
 ```text
-C:\Users\YourName\Downloads\business-trip-expense-v1.2.1
+C:\Users\YourName\Downloads\business-trip-expense-v1.2.2
 ```
 
 3. Open PowerShell and enter the extracted folder or repository root
@@ -281,7 +281,7 @@ Important:
 - If the package is extracted on drive `D:`, first change into that folder and then run the command
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.1"
+cd "D:\business-trip-expense-v1.2.2"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -349,7 +349,7 @@ Notes:
 #### 3. API connection failed
 
 - Check local network connectivity
-- Check whether `http://47.111.23.9` is reachable
+- Check whether 有效的报销 HTTPS 地址 is reachable
 - Check whether company network policies block the request
 
 #### 4. No approval PDF was detected
@@ -374,7 +374,7 @@ Wrong command:
 -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
-#### 6. When should you install from `main` instead of the `v1.2.1` package
+#### 6. When should you install from `main` instead of the `v1.2.2` package
 
 Use the repository `main` branch if:
 

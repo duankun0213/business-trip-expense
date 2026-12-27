@@ -1,5 +1,7 @@
 # business-trip-expense
 
+> 安全升级：请使用 v1.2.2 或更新版本。v1.2.1 及更早版本使用未加密的 HTTP，不要再上传真实票据。
+
 WorkBuddy skill repository for business-trip expense reimbursement.
 
 WorkBuddy 出差费用报销技能仓库。
@@ -69,7 +71,7 @@ WorkBuddy 出差费用报销技能仓库。
 
 普通同事默认推荐使用 Release 页面里的：
 
-- `business-trip-expense-v1.2.1.zip`
+- `business-trip-expense-v1.2.2.zip`
 
 不建议普通使用者下载：
 
@@ -79,10 +81,9 @@ WorkBuddy 出差费用报销技能仓库。
 
 说明：
 
-- `v1.2.1` 修正了 WorkBuddy 全局安装目录，安装后会写入 `~/.workbuddy`
 - `v1.2.0` 对齐了当前云端服务能力和这次新增的外出审批、智能分配与去重逻辑说明
 - `v1.1.0` 和 `v1.0.0` 仍保留为历史发布包，方便回溯
-- 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.1` 或从仓库根目录执行安装脚本
+- 如果你希望安装内容和当前仓库一致，优先使用 `v1.2.2` 或从仓库根目录执行安装脚本
 
 在仓库根目录或解压后的安装包根目录执行：
 
@@ -98,7 +99,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 例如：
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.1"
+cd "D:\business-trip-expense-v1.2.2"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -113,11 +114,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 - 安装脚本本身不依赖 Python
 - 真正执行 `/出差报销` 处理文件时，需要本机可用 `python`
-- 还需要本机可以访问 `http://47.111.23.9`
+- 还需要本机可以访问 有效的报销 HTTPS 地址
 
 ### 发布产物
 
-- `business-trip-expense-v1.2.1.zip`
+- `business-trip-expense-v1.2.2.zip`
   - 面向最终使用者的当前推荐安装包
   - 已修正 WorkBuddy 全局安装目录并对齐当前云端服务能力与最新说明
 - `business-trip-expense-v1.2.0.zip`
@@ -140,17 +141,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 
 - WorkBuddy 支持项目级 `.workbuddy/commands` 与 `.workbuddy/skills`
 - 本机可用 `python`
-- 本机可以访问 `http://47.111.23.9`
+- 本机可以访问 有效的报销 HTTPS 地址
 
 ### 文档入口
 
 - 团队安装说明：`docs/team-install.md`
 - 同事从零使用说明：`docs/workbuddy-colleague-guide.md`
 - 团队通知文案：`docs/team-announcement.md`
-- 最新发布说明：`docs/releases/v1.2.1.md`
+- 最新发布说明：`docs/releases/v1.2.2.md`
 - 上一版发布说明：`docs/releases/v1.2.0.md`
 - 发布说明：`docs/releases/v1.0.0.md`
-- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.2.1.md`
+- 最新 GitHub Release 正文模板：`docs/releases/github-release-v1.2.2.md`
 - 上一版 GitHub Release 正文模板：`docs/releases/github-release-v1.2.0.md`
 - GitHub Release 正文模板：`docs/releases/github-release-v1.0.0.md`
 - 更新日志：`CHANGELOG.md`
@@ -220,7 +221,7 @@ This path is best when you want the latest cloud-aligned behavior immediately.
 
 Most end users should use the Release package:
 
-- `business-trip-expense-v1.2.1.zip`
+- `business-trip-expense-v1.2.2.zip`
 
 Regular users usually do not need:
 
@@ -228,10 +229,9 @@ Regular users usually do not need:
 
 Notes:
 
-- `v1.2.1` fixes the WorkBuddy global install location and writes into `~/.workbuddy`
 - `v1.2.0` matches the current cloud-side behavior and the latest GitHub docs
 - `v1.1.0` and `v1.0.0` remain available as historical packages
-- If you want the installed files to match the repository exactly, prefer `v1.2.1` or install from the repository root
+- If you want the installed files to match the repository exactly, prefer `v1.2.2` or install from the repository root
 
 Run this command from the repository root or the extracted installer root:
 
@@ -247,7 +247,7 @@ Important:
 Example:
 
 ```powershell
-cd "D:\business-trip-expense-v1.2.1"
+cd "D:\business-trip-expense-v1.2.2"
 powershell -ExecutionPolicy Bypass -File .\scripts\install-user.ps1
 ```
 
@@ -262,11 +262,11 @@ Additional notes:
 
 - The installer itself does not require Python
 - Python is required later when the user actually runs `/出差报销`
-- The machine must also be able to reach `http://47.111.23.9`
+- The machine must also be able to reach 有效的报销 HTTPS 地址
 
 ### Release Artifacts
 
-- `business-trip-expense-v1.2.1.zip`
+- `business-trip-expense-v1.2.2.zip`
   - Current recommended end-user installer
   - Fixes the WorkBuddy global install location and stays aligned with the current cloud service behavior
 - `business-trip-expense-v1.2.0.zip`
@@ -289,17 +289,17 @@ Additional notes:
 
 - WorkBuddy must support project-level `.workbuddy/commands` and `.workbuddy/skills`
 - `python` must be available on the machine
-- The machine must be able to reach `http://47.111.23.9`
+- The machine must be able to reach 有效的报销 HTTPS 地址
 
 ### Documentation
 
 - Team installation guide: `docs/team-install.md`
 - Colleague quick-start guide: `docs/workbuddy-colleague-guide.md`
 - Team announcement templates: `docs/team-announcement.md`
-- Latest release notes: `docs/releases/v1.2.1.md`
+- Latest release notes: `docs/releases/v1.2.2.md`
 - Previous release notes: `docs/releases/v1.2.0.md`
 - Release notes: `docs/releases/v1.0.0.md`
-- Latest GitHub Release body template: `docs/releases/github-release-v1.2.1.md`
+- Latest GitHub Release body template: `docs/releases/github-release-v1.2.2.md`
 - Previous GitHub Release body template: `docs/releases/github-release-v1.2.0.md`
 - GitHub Release body template: `docs/releases/github-release-v1.0.0.md`
 - Changelog: `CHANGELOG.md`
